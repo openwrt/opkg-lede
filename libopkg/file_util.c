@@ -147,13 +147,11 @@ char *file_md5sum_alloc(const char *file_name)
 	static const int md5sum_bin_len = 16;
 	static const int md5sum_hex_len = 32;
 
-	int i, len;
+	int i;
 	char *md5sum_hex;
 	unsigned char md5sum_bin[md5sum_bin_len];
 
-	len = md5sum(file_name, md5sum_bin);
-
-	if (len < 0) {
+	if (md5sum(file_name, md5sum_bin) < 0) {
 		opkg_msg(ERROR, "Could't compute md5sum for %s.\n", file_name);
 		return NULL;
 	}
